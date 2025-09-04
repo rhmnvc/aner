@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sigma Boy</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: #0a0a0a;
+            color: #00ff88;
+            font-family: 'Courier New', monospace;
+            overflow: hidden;
+            height: 100vh;
+            position: relative;
+        }
+        
+        .text-container {
+            position: absolute;
+            top: -5%;
+            left: -5%;
+            width: 110%;
+            height: 110%;
+            display: flex;
+            flex-wrap: wrap;
+            align-content: flex-start;
+            gap: 8px;
+            padding: 20px;
+            transform: rotate(-2deg);
+            animation: pulse 4s infinite alternate;
+        }
+        
+        .sigma-text {
+            font-size: 1.8rem;
+            font-weight: bold;
+            text-shadow: 0 0 10px #00ff88;
+            opacity: 0.9;
+            animation: glow 2s infinite alternate;
+            white-space: nowrap;
+        }
+        
+        .sigma-text:nth-child(odd) {
+            color: #ff00ff;
+            text-shadow: 0 0 10px #ff00ff;
+            transform: rotate(1deg);
+        }
+        
+        .sigma-text:nth-child(even) {
+            color: #00ffff;
+            text-shadow: 0 0 10px #00ffff;
+            transform: rotate(-1deg);
+        }
+        
+        .sigma-text:nth-child(3n) {
+            color: #ffff00;
+            text-shadow: 0 0 10px #ffff00;
+        }
+        
+        @keyframes glow {
+            from { opacity: 0.7; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes pulse {
+            from { transform: rotate(-2deg) scale(1); }
+            to { transform: rotate(-2.5deg) scale(1.02); }
+        }
+        
+        .center-message {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 4rem;
+            font-weight: bold;
+            text-align: center;
+            z-index: 10;
+            color: white;
+            text-shadow: 0 0 20px #00ff88, 0 0 40px #00ff88;
+            animation: centerGlow 3s infinite alternate;
+            pointer-events: none;
+        }
+        
+        @keyframes centerGlow {
+            from { 
+                text-shadow: 0 0 20px #00ff88, 0 0 40px #00ff88;
+                transform: translate(-50%, -50%) scale(1);
+            }
+            to { 
+                text-shadow: 0 0 30px #ff00ff, 0 0 60px #ff00ff;
+                transform: translate(-50%, -50%) scale(1.05);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="text-container" id="textContainer"></div>
+    <div class="center-message">ANER IS SIGMA BOY</div>
+
+    <script>
+        const text = "Aner is Sigma Boy";
+        const container = document.getElementById('textContainer');
+        const totalElements = 800;
+        
+        for (let i = 0; i < totalElements; i++) {
+            const span = document.createElement('span');
+            span.className = 'sigma-text';
+            span.textContent = text;
+            container.appendChild(span);
+        }
+    </script>
+</body>
+</html>
